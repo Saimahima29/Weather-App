@@ -1,0 +1,23 @@
+version: "3.9"
+
+services:
+  backend:
+    image: weatherapp-backend:latest
+    container_name: weather-backend
+    ports:
+      - "5001:5000"   # host:container
+    restart: unless-stopped
+
+  frontend:
+    image: weatherapp-frontend:latest
+    container_name: weather-frontend
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
+
+  old-frontend:
+    image: weather-app:latest
+    container_name: weather-app-old
+    ports:
+      - "8081:80"
+    restart: unless-stopped

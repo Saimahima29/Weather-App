@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Weather App</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: linear-gradient(to right, #4facfe, #00f2fe);
+      color: white;
+      padding-top: 50px;
+    }
+    input {
+      padding: 10px;
+      font-size: 16px;
+      border-radius: 5px;
+      border: none;
+      margin-right: 10px;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      border-radius: 5px;
+      border: none;
+      background-color: #ffdd59;
+      color: black;
+      cursor: pointer;
+    }
+    .weather-box {
+      background-color: rgba(255,255,255,0.2);
+      margin-top: 20px;
+      padding: 20px;
+      border-radius: 10px;
+      display: inline-block;
+      min-width: 250px;
+    }
+  </style>
+</head>
+<body>
+  <h1>🌦 Weather App</h1>
+  <form action="/weather" method="POST">
+    <input type="text" name="city" placeholder="Enter city" required>
+    <button type="submit">Get Weather</button>
+  </form>
+
+  <% if (error) { %>
+    <p style="margin-top:20px; color: yellow;"><%= error %></p>
+  <% } %>
+
+  <% if (weather) { %>
+    <div class="weather-box">
+      <h2><%= weather.name %></h2>
+      <p><%= weather.weather[0].description %></p>
+      <p>🌡 Temp: <%= weather.main.temp %>°C</p>
+      <p>💧 Humidity: <%= weather.main.humidity %>%</p>
+      <p>💨 Wind: <%= weather.wind.speed %> m/s</p>
+    </div>
+  <% } %>
+</body>
+</html>
